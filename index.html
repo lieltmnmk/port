@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StreamServer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="bar">
+    <a class="logo" href="{{ url_for('index') }}">▶ StreamServer</a>
+    <form class="search" method="get" action="{{ url_for('index') }}">
+      <input type="search" name="q" value="{{ q }}" placeholder="Search videos…">
+    </form>
+  </header>
+
+  <main>
+    {% if videos %}
+      <div class="grid">
+        {% for v in videos %}
+        <a class="card" href="{{ url_for('watch', filename=v.file) }}">
+          <video preload="metadata" muted src="{{ url_for('stream', filename=v.file) }}#t=1"></video>
+          <div class="meta">
+            <h3>{{ v.title }}</h3>
+            <span>{{ v.size }} MB</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">
+        {% if q %}No videos match “{{ q }}”.{% else %}No videos yet. Drop .mp4 files into the <code>media/</code> folder and refresh.{% endif %}
+      </p>
+    {% endif %}
+  </main>
+</body>
+</html>
